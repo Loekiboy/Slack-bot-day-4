@@ -7,7 +7,7 @@ Here are the things the bot can do:
 1. When a new user joins the channel it greets them.
 2. When somebody sends the wave emoji it says "hello, user"
 3. When in a message Loek (my name) is send, it sends that Loek is a beautiful name.
-4. When a message contains an "!" it says "That's a statement! P.S. idk what you said :D" an marks your message with "!!"
+4. When a message contains an "!" it says "That's a statement! P.S. idk what you said :D" and marks your message with "!!"
 
 I made this project in VS code and it the bot runs on [Nest](https://hackclub.app)
 
