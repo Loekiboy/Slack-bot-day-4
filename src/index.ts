@@ -14,6 +14,51 @@ const app = new App({
             await say(`Welcome <@${event.user}> i am super happy to have you here :D`)
         }
     });
+    app.message(':wave:', async ({ message, say }) => {
+        // Handle only newly posted messages here
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`Hello, <@${message.user}>`);
+        }
+    });
+    app.message(/loek|Loekman/i, async ({ message, say }) => {
+        // Handle only newly posted messages here
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`<@${message.user}> Loek is such a beautiful name!`);
+        }
+    });
+    app.message('!', async ({ message, say, client }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`That's a statement! P.S. idk what you said :D`);
+
+            await client.reactions.add({
+                channel: message.channel,
+                timestamp: message.ts,
+                name: 'bangbang',
+            });
+        }
+    });
+    app.command('/testloekman', async ({ command, ack, respond }) => {
+        // Acknowledge command request
+        await ack();
+
+        await respond(`${command.text}`);
+    });
+
 
     await app.start(process.env.PORT || 3000);
 
